@@ -279,10 +279,10 @@
     <nav>
         <div class="logo">Hybrid Reviewer</div>
         <ul class="nav-links">
-            <li><a href="/">Home</a></li>
-            <li><a href="/pricing">Pricing</a></li>
-            <li><a href="/terms">Terms</a></li>
-            <li><a href="/privacy">Privacy</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="terms.html">Terms</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
             <li><a href="mailto:visuvalingamvithushan@gmail.com">Contact</a></li>
         </ul>
     </nav>
@@ -322,20 +322,37 @@
             </div>
 
             <div class="pricing-card featured">
+                <h3>Pro Plan</h3>
+                <div class="price">$9<span class="price-period">/month</span></div>
+                <p><strong>Billed monthly</strong></p>
+                <p>Perfect for professional developers who need premium features.</p>
+                <p style="margin-top: 1rem;"><strong>Everything in Individual, plus:</strong></p>
+                <ul>
+                    <li>✓ Cloud LLM integration (GPT-4, Claude)</li>
+                    <li>✓ Advanced compliance reports (PDF export)</li>
+                    <li>✓ Priority email support</li>
+                    <li>✓ Custom rule sets</li>
+                    <li>✓ Usage analytics and insights</li>
+                    <li>✓ No usage limits</li>
+                </ul>
+                <a href="mailto:visuvalingamvithushan@gmail.com" class="btn btn-primary">Get Started</a>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);">7-day free trial. Cancel anytime.</p>
+            </div>
+
+            <div class="pricing-card">
                 <h3>Team / Enterprise Plan</h3>
                 <div class="price">$49<span class="price-period">/user/month</span></div>
                 <p><strong>Billed monthly per user</strong></p>
                 <p>Designed for teams and enterprises requiring advanced features and compliance.</p>
-                <p style="margin-top: 1rem;"><strong>Everything in Individual, plus:</strong></p>
+                <p style="margin-top: 1rem;"><strong>Everything in Pro, plus:</strong></p>
                 <ul>
                     <li>✓ SSO integration (SAML 2.0, OIDC/OAuth2)</li>
                     <li>✓ Team policy management</li>
-                    <li>✓ Advanced compliance reports (PDF export)</li>
                     <li>✓ Audit logging</li>
-                    <li>✓ Priority support</li>
-                    <li>✓ Custom rule sets</li>
                     <li>✓ Signed binaries</li>
-                    <li>✓ Optional cloud LLM integration</li>
+                    <li>✓ Dedicated account manager</li>
+                    <li>✓ Custom SLA agreements</li>
+                    <li>✓ On-premise deployment support</li>
                 </ul>
                 <a href="mailto:visuvalingamvithushan@gmail.com" class="btn btn-primary">Contact Sales</a>
                 <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);">14-day free trial. Cancel anytime.</p>
@@ -432,6 +449,7 @@
                 <tr>
                     <th>Feature</th>
                     <th>Individual</th>
+                    <th>Pro</th>
                     <th>Enterprise</th>
                 </tr>
             </thead>
@@ -439,10 +457,12 @@
                 <tr>
                     <td><strong>Price</strong></td>
                     <td>Free</td>
+                    <td>$9/month</td>
                     <td>$49/user/month</td>
                 </tr>
                 <tr>
                     <td>Local AI Analysis</td>
+                    <td>✓</td>
                     <td>✓</td>
                     <td>✓</td>
                 </tr>
@@ -450,9 +470,11 @@
                     <td>VS Code Extension</td>
                     <td>✓</td>
                     <td>✓</td>
+                    <td>✓</td>
                 </tr>
                 <tr>
                     <td>CLI Tool</td>
+                    <td>✓</td>
                     <td>✓</td>
                     <td>✓</td>
                 </tr>
@@ -460,51 +482,73 @@
                     <td>Basic Compliance Mapping</td>
                     <td>✓</td>
                     <td>✓</td>
+                    <td>✓</td>
                 </tr>
                 <tr>
                     <td>Automated Fixes</td>
                     <td>✓</td>
                     <td>✓</td>
-                </tr>
-                <tr>
-                    <td>SSO Integration</td>
-                    <td>✗</td>
                     <td>✓</td>
                 </tr>
                 <tr>
-                    <td>Team Policy Management</td>
+                    <td>Cloud LLM Integration</td>
                     <td>✗</td>
                     <td>✓</td>
+                    <td>✓ (optional)</td>
                 </tr>
                 <tr>
                     <td>Advanced Compliance Reports (PDF)</td>
                     <td>✗</td>
                     <td>✓</td>
-                </tr>
-                <tr>
-                    <td>Audit Logging</td>
-                    <td>✗</td>
                     <td>✓</td>
                 </tr>
                 <tr>
                     <td>Priority Support</td>
                     <td>✗</td>
                     <td>✓</td>
+                    <td>✓</td>
                 </tr>
                 <tr>
                     <td>Custom Rule Sets</td>
+                    <td>✗</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                </tr>
+                <tr>
+                    <td>Usage Analytics</td>
+                    <td>✗</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                </tr>
+                <tr>
+                    <td>SSO Integration</td>
+                    <td>✗</td>
+                    <td>✗</td>
+                    <td>✓</td>
+                </tr>
+                <tr>
+                    <td>Team Policy Management</td>
+                    <td>✗</td>
+                    <td>✗</td>
+                    <td>✓</td>
+                </tr>
+                <tr>
+                    <td>Audit Logging</td>
+                    <td>✗</td>
                     <td>✗</td>
                     <td>✓</td>
                 </tr>
                 <tr>
                     <td>Signed Binaries</td>
                     <td>✗</td>
+                    <td>✗</td>
                     <td>✓</td>
                 </tr>
                 <tr>
-                    <td>Cloud LLM Integration</td>
+                    <td>Dedicated Account Manager</td>
                     <td>✗</td>
-                    <td>✓ (optional)</td>
+                    <td>✗</td>
+                    <td>✓</td>
                 </tr>
             </tbody>
         </table>
@@ -522,15 +566,15 @@
 
     <footer>
         <p>
-            <a href="/">Home</a> | 
-            <a href="/pricing">Pricing</a> | 
-            <a href="/terms">Terms</a> | 
-            <a href="/privacy">Privacy</a>
+            <a href="index.html">Home</a> | 
+            <a href="pricing.html">Pricing</a> | 
+            <a href="terms.html">Terms</a> | 
+            <a href="privacy.html">Privacy</a>
         </p>
         <p style="margin-top: 1rem; color: rgba(255, 255, 255, 0.6);">
             <strong>Legal:</strong> 
-            <a href="/terms">Terms</a> | 
-            <a href="/privacy">Privacy</a> | 
+            <a href="terms.html">Terms</a> | 
+            <a href="privacy.html">Privacy</a> | 
             <a href="https://www.paddle.com/legal/invoiced-consumer-terms" target="_blank">Payment Terms (Paddle)</a>
         </p>
         <p style="margin-top: 1rem; color: rgba(255, 255, 255, 0.6);">All prices in USD. Taxes calculated automatically by Paddle based on your location.</p>
