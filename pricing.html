@@ -274,6 +274,45 @@
             }
         }
     </style>
+    <script>
+        function updateProPricing(billing) {
+            const priceEl = document.getElementById('pro-price');
+            const billingText = document.getElementById('pro-billing-text');
+            const savings = document.getElementById('pro-savings');
+            
+            if (billing === 'annual') {
+                // Annual: pay for 10 months, get 12 (≈16.7% discount)
+                const annualTotal = 9 * 10; // $90
+                const monthlyEquivalent = annualTotal / 12; // $7.50
+                priceEl.innerHTML = `$${annualTotal}<span class="price-period">/year</span><br><span style="font-size: 0.6em; color: var(--text-light);">$${monthlyEquivalent.toFixed(2)}/month</span>`;
+                billingText.innerHTML = '<strong>Billed annually</strong>';
+                savings.style.display = 'block';
+            } else {
+                priceEl.innerHTML = '$9<span class="price-period">/month</span>';
+                billingText.innerHTML = '<strong>Billed monthly</strong>';
+                savings.style.display = 'none';
+            }
+        }
+        
+        function updateTeamPricing(billing) {
+            const priceEl = document.getElementById('team-price');
+            const billingText = document.getElementById('team-billing-text');
+            const savings = document.getElementById('team-savings');
+            
+            if (billing === 'annual') {
+                // Annual: pay for 10 months, get 12 (≈16.7% discount)
+                const annualTotal = 49 * 10; // $490
+                const monthlyEquivalent = annualTotal / 12; // $40.83
+                priceEl.innerHTML = `$${annualTotal}<span class="price-period">/user/year</span><br><span style="font-size: 0.6em; color: var(--text-light);">$${monthlyEquivalent.toFixed(2)}/user/month</span>`;
+                billingText.innerHTML = '<strong>Billed annually per user</strong>';
+                savings.style.display = 'block';
+            } else {
+                priceEl.innerHTML = '$49<span class="price-period">/user/month</span>';
+                billingText.innerHTML = '<strong>Billed monthly per user</strong>';
+                savings.style.display = 'none';
+            }
+        }
+    </script>
 </head>
 <body>
     <nav>
@@ -312,10 +351,14 @@
                 </ul>
                 <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);"><strong>Limitations:</strong></p>
                 <ul style="font-size: 0.9rem;">
+                    <li>• Max 1 repository</li>
+                    <li>• Max 200 files per scan</li>
+                    <li>• No CI/CD integration</li>
+                    <li>• No historical reports</li>
+                    <li>• No export (PDF / JSON)</li>
                     <li>• Local analysis only (no cloud LLM fallback)</li>
                     <li>• No SSO integration</li>
                     <li>• No team policy management</li>
-                    <li>• No advanced compliance reports (PDF export)</li>
                     <li>• No audit logging</li>
                     <li>• No priority support</li>
                 </ul>
@@ -325,8 +368,19 @@
 
             <div class="pricing-card featured">
                 <h3>Pro Plan</h3>
-                <div class="price">$9<span class="price-period">/month</span></div>
-                <p><strong>Billed monthly</strong></p>
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                        <input type="radio" name="pro-billing" value="monthly" checked onchange="updateProPricing('monthly')" style="cursor: pointer;">
+                        <span>Monthly</span>
+                    </label>
+                    <label style="display: inline-flex; align-items: center; gap: 0.5rem; margin-left: 1rem; cursor: pointer;">
+                        <input type="radio" name="pro-billing" value="annual" onchange="updateProPricing('annual')" style="cursor: pointer;">
+                        <span>Annual</span>
+                    </label>
+                </div>
+                <div class="price" id="pro-price">$9<span class="price-period">/month</span></div>
+                <p id="pro-billing-text"><strong>Billed monthly</strong></p>
+                <p id="pro-savings" style="display: none; font-size: 0.9rem; color: var(--success); margin-top: -0.5rem;">2 months free with annual billing</p>
                 <p>Perfect for professional developers who need premium features.</p>
                 <p style="margin-top: 1rem;"><strong>Everything in Individual, plus:</strong></p>
                 <ul>
@@ -343,8 +397,19 @@
 
             <div class="pricing-card">
                 <h3>Team / Enterprise Plan</h3>
-                <div class="price">$49<span class="price-period">/user/month</span></div>
-                <p><strong>Billed monthly per user</strong></p>
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                        <input type="radio" name="team-billing" value="monthly" checked onchange="updateTeamPricing('monthly')" style="cursor: pointer;">
+                        <span>Monthly</span>
+                    </label>
+                    <label style="display: inline-flex; align-items: center; gap: 0.5rem; margin-left: 1rem; cursor: pointer;">
+                        <input type="radio" name="team-billing" value="annual" onchange="updateTeamPricing('annual')" style="cursor: pointer;">
+                        <span>Annual</span>
+                    </label>
+                </div>
+                <div class="price" id="team-price">$49<span class="price-period">/user/month</span></div>
+                <p id="team-billing-text"><strong>Billed monthly per user</strong></p>
+                <p id="team-savings" style="display: none; font-size: 0.9rem; color: var(--success); margin-top: -0.5rem;">2 months free with annual billing</p>
                 <p>Designed for teams and enterprises requiring advanced features and compliance.</p>
                 <p style="margin-top: 1rem;"><strong>Everything in Pro, plus:</strong></p>
                 <ul>
@@ -459,8 +524,8 @@
                 <tr>
                     <td><strong>Price</strong></td>
                     <td>Free</td>
-                    <td>$9/month</td>
-                    <td>$49/user/month</td>
+                    <td>$9/month or $90/year<br><small>($7.50/month with annual)</small></td>
+                    <td>$49/user/month or $490/user/year<br><small>($40.83/user/month with annual)</small></td>
                 </tr>
                 <tr>
                     <td>Local AI Analysis</td>
