@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - CodeSentinal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0066cc;
+            --primary-dark: #0052a3;
+            --secondary: #6c757d;
+            --text: #212529;
+            --text-light: #6c757d;
+            --bg: #ffffff;
+            --bg-light: #f8f9fa;
+            --border: #dee2e6;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg-light);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.25rem;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Settings Layout */
+        .settings-layout {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .settings-sidebar {
+            width: 250px;
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .settings-sidebar h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+
+        .settings-nav {
+            list-style: none;
+        }
+
+        .settings-nav li {
+            margin-bottom: 0.5rem;
+        }
+
+        .settings-nav a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .settings-nav a:hover {
+            background: var(--bg-light);
+            color: var(--primary);
+        }
+
+        .settings-nav a.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .settings-content {
+            flex: 1;
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .settings-section {
+            display: none;
+        }
+
+        .settings-section.active {
+            display: block;
+        }
+
+        .settings-section h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+
+        /* Iframe for Dashboard */
+        .dashboard-iframe {
+            width: 100%;
+            height: 800px;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Profile Section */
+        .profile-card {
+            background: var(--bg-light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-card h4 {
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .profile-info {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem;
+            background: var(--bg);
+            border-radius: 6px;
+        }
+
+        .info-label {
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .info-value {
+            color: var(--text);
+        }
+
+        /* Billing Section */
+        .billing-card {
+            background: var(--bg-light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .billing-card h4 {
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .tier-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .tier-free {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .tier-pro {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .tier-enterprise {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .settings-layout {
+                flex-direction: column;
+            }
+
+            .settings-sidebar {
+                width: 100%;
+                position: static;
+            }
+
+            .dashboard-iframe {
+                height: 600px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">CodeSentinal</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="dashboard.html">API Keys</a></li>
+            <li><a href="settings.html" class="active">Settings</a></li>
+            <li><a href="terms.html">Terms</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="settings-layout">
+            <aside class="settings-sidebar">
+                <h2>Settings</h2>
+                <ul class="settings-nav">
+                    <li><a href="#profile" class="settings-nav-link active" data-section="profile">Profile</a></li>
+                    <li><a href="#api-keys" class="settings-nav-link" data-section="api-keys">API Keys</a></li>
+                    <li><a href="#billing" class="settings-nav-link" data-section="billing">Billing</a></li>
+                </ul>
+            </aside>
+
+            <main class="settings-content">
+                <!-- Profile Section -->
+                <section id="profile" class="settings-section active">
+                    <h3>Profile</h3>
+                    <div class="profile-card">
+                        <h4>Account Information</h4>
+                        <div class="profile-info">
+                            <div class="info-item">
+                                <span class="info-label">User ID:</span>
+                                <span class="info-value" id="profileUserId">Loading...</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Email:</span>
+                                <span class="info-value" id="profileEmail">Loading...</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Subscription Tier:</span>
+                                <span class="info-value" id="profileTier">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- API Keys Section -->
+                <section id="api-keys" class="settings-section">
+                    <h3>API Keys</h3>
+                    <p style="margin-bottom: 1rem; color: var(--text-light);">
+                        Manage your API keys for GitHub Actions and API access. The dashboard below provides full control over key generation, rotation, and revocation.
+                    </p>
+                    <iframe src="dashboard.html" class="dashboard-iframe" title="API Key Management Dashboard"></iframe>
+                </section>
+
+                <!-- Billing Section -->
+                <section id="billing" class="settings-section">
+                    <h3>Billing</h3>
+                    <div class="billing-card">
+                        <h4>Current Plan</h4>
+                        <div>
+                            <span class="tier-badge tier-free" id="billingTier">Free</span>
+                        </div>
+                        <p style="margin-top: 1rem; color: var(--text-light);">
+                            Your current subscription tier and billing information will be displayed here.
+                        </p>
+                        <p style="margin-top: 1rem;">
+                            <a href="pricing.html" style="color: var(--primary); text-decoration: none; font-weight: 500;">
+                                View Plans & Pricing →
+                            </a>
+                        </p>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Settings Navigation
+        document.querySelectorAll('.settings-nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Remove active class from all links and sections
+                document.querySelectorAll('.settings-nav-link').forEach(l => l.classList.remove('active'));
+                document.querySelectorAll('.settings-section').forEach(s => s.classList.remove('active'));
+                
+                // Add active class to clicked link
+                link.classList.add('active');
+                
+                // Show corresponding section
+                const sectionId = link.getAttribute('data-section');
+                document.getElementById(sectionId).classList.add('active');
+            });
+        });
+
+        // Load profile information (if user is logged in via OAuth)
+        async function loadProfile() {
+            const API_BASE_URL = 'https://codesentinal-api-757520055702.us-central1.run.app';
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/me`, {
+                    method: 'GET',
+                    credentials: 'include'
+                });
+
+                if (response.ok) {
+                    const user = await response.json();
+                    document.getElementById('profileUserId').textContent = user.user_id || 'N/A';
+                    document.getElementById('profileEmail').textContent = user.email || 'N/A';
+                    document.getElementById('profileTier').textContent = (user.tier || 'free').toUpperCase();
+                    document.getElementById('billingTier').textContent = (user.tier || 'free').toUpperCase();
+                    document.getElementById('billingTier').className = `tier-badge tier-${user.tier || 'free'}`;
+                } else {
+                    // User not logged in
+                    document.getElementById('profileUserId').textContent = 'Not logged in';
+                    document.getElementById('profileEmail').textContent = 'Please login to view profile';
+                    document.getElementById('profileTier').textContent = 'N/A';
+                }
+            } catch (error) {
+                console.error('Failed to load profile:', error);
+                document.getElementById('profileUserId').textContent = 'Error loading profile';
+                document.getElementById('profileEmail').textContent = 'Please refresh the page';
+                document.getElementById('profileTier').textContent = 'N/A';
+            }
+        }
+
+        // Load profile on page load
+        loadProfile();
+    </script>
+</body>
+</html>
+

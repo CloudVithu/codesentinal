@@ -1,111 +1,215 @@
-# Hybrid Local AI Code Reviewer
+# CodeSentinal
 
-**Local-first AI Code Reviewer with real-time streaming feedback, offline capabilities, and enterprise-grade CI/CD integration.**
+[![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-Ready-blue)](https://github.com/marketplace)
+[![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+[![OAuth](https://img.shields.io/badge/Auth-OAuth-green)](https://codesentinal.com/dashboard)
+[![Security](https://img.shields.io/badge/Security-CSRF%20%7C%20Rate%20Limit-blue)](https://codesentinal.com/dashboard)
 
-![Banner](https://via.placeholder.com/1200x300?text=Hybrid+Local+AI+Reviewer) 
+**Static analysis for Pull Request diffs.** Analyzes only changed files to catch security vulnerabilities and logic bugs before merge.
 
-## Features
+**In simple terms:**
+CodeSentinal looks at the code you changed in a Pull Request and leaves comments if it finds real security risks or bugs.
 
-- **Local Intelligence**: Uses `tree-sitter` for precise AST parsing and Symbolic Execution for deep logic checks without sending code to the cloud.
-- **Privacy First**: By default, all analysis happens locally. Securely connect to OpenAI or Anthropic for enhanced insights only when you choose.
-- **Real-time Streaming**: Instant feedback via Server-Sent Events (SSE) as you code.
-- **Hybrid Routing**: Smartly routes analysis tasks to Local LLM (Ollama), Cloud LLM, or purely algorithmic engines based on complexity and configuration.
-- **CI/CD Ready**: Native CLI tool with SARIF output for seamless integration with GitHub Security, GitLab, and other pipelines.
-- **Automated Management**: Self-managing daemon with systemd integration for worry-free operation.
+## What It Does
 
-## Prerequisites
+Analyzes changed files in Pull Requests. Focuses on:
 
-- **Python 3.10+**: For the analysis daemon.
-- **Node.js 18+**: For the VS Code Extension.
-- **Ollama (Optional)**: For running local LLMs (e.g., Llama 3, Mistral).
+- Security vulnerabilities (SQL injection, XSS, insecure dependencies)
+- Logic bugs (null pointer risks, race conditions, incorrect error handling)
 
-## Quick Start
+Ignores style, formatting, and low-impact warnings.
 
-### 1. Installation
+## What CodeSentinal Does NOT Do
 
-**Linux / macOS**:
-The easiest way to install is using our automated installer script. It sets up the Python environment and systemd service for you.
+Does not replace full security audits, complete codebase scans, style enforcement, linting, or dependency management. Does not enforce naming conventions or opinionated best practices.
 
-```bash
-# From the repository root
-./daemon/packaging/installer.sh
-```
+## When It Runs
 
-**Windows**:
-Manual installation is currently required (PowerShell script coming soon).
-```powershell
-# Create venv and install
-cd daemon
-python -m venv venv
-.\venv\Scripts\activate
-pip install -r requirements.txt
-pip install -e ..
-```
+- Pull Request opened or updated
+- Manual trigger (Action only)
 
-### 2. VS Code Extension
+## Supported Languages
 
-1. **Install**: Open the `vscode-extension` folder in VS Code.
-2. **Build**: Run `npm install` and `npm run compile`.
-3. **Run**: Press `F5` to launch or package it with `vsce package`.
+Python, JavaScript/TypeScript, Java, C/C++, Go, Rust, Ruby, PHP, Swift, Kotlin, Scala
 
-The extension will automatically detect if the daemon is running and prompt you to start it if needed.
+## Installation
 
-## Configuration
+### GitHub App (Recommended)
 
-Settings can be found in `File > Preferences > Settings` under **Hybrid Reviewer**.
+**One-click install. No YAML. No secrets. Works even if Actions are disabled.**
 
-### AI Model Preferences
-- `hybridReviewer.modelPreference`: Choose your preferred analysis engine.
-    - `auto` (Default): Uses both Local and Cloud (if enabled) intelligently.
-    - `local`: Forces local-only analysis.
-    - `cloud`: Forces cloud-only analysis.
-- `hybridReviewer.enableLocalLLM`: Enable connections to local Ollama instance.
-- `hybridReviewer.enableCloudLLM`: Enable cloud provider integration.
+1. Visit [codesentinal.com/github/install](https://codesentinal.com/github/install)
+2. Click "Install GitHub App"
+3. Select repositories
+4. Done—runs automatically on all PRs
 
-### Secure API Keys
-To use Cloud LLMs (OpenAI/Anthropic):
-1. Open Command Palette (`Ctrl+Shift+P`).
-2. Run `Hybrid Reviewer: Set API Key`.
-3. Select your provider and enter the key. Keys are stored securely in your OS Keychain.
+**What happens after install:**
+- Open or update a Pull Request
+- CodeSentinal analyzes changed files automatically
+- Findings posted as PR comment within minutes
 
-## CI/CD Integration
+First PR after install triggers analysis automatically. Results appear as PR comments. Does not break CI by default.
 
-Hybrid Reviewer includes a CLI tool designed for CI/CD pipelines. It supports SARIF output, which integrates natively with GitHub Advanced Security.
+**What permissions does the GitHub App require?**
+- Read repository contents (to read changed files in PRs)
+- Read & write pull requests (to read PR metadata and post comments)
+- Read repository metadata (to identify repository information)
 
-### GitHub Actions
+No write access to code. No access to secrets or environment variables.
 
-Use our Composite Action in your workflows:
+[Learn more about GitHub App vs Action →](docs/GITHUB_APP.md)
+
+### GitHub Action (Advanced)
+
+For teams that need workflow-level control or CI integration.
 
 ```yaml
-- name: Run Hybrid Reviewer
-  uses: ./ # Or point to the marketplace action
-  with:
-    path: src/
-    fail_on_high: true
+name: CodeSentinal Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Run CodeSentinal
+        uses: codesentinal/github-action@v1
+        with:
+          api_key: ${{ secrets.CODESENTINAL_API_KEY }}
+          severity_threshold: 'medium'
+          post_pr_comment: 'true'
 ```
 
-### CLI Usage
+**Get your API key:**
+1. Visit [codesentinal.com/dashboard](https://codesentinal.com/dashboard) or [codesentinal.com/settings](https://codesentinal.com/settings)
+2. Login with OAuth (Google, GitHub, etc.) or generate an API key
+3. Copy your API key (shown only once - save it securely!)
+4. Add to GitHub Secrets as `CODESENTINAL_API_KEY`
 
-You can also run the CLI directly:
+**Dashboard Features:**
+- ✅ OAuth authentication (Google, GitHub, Microsoft)
+- ✅ Generate, rotate, and revoke API keys
+- ✅ View rate limit status with real-time usage
+- ✅ Update key settings (rate limits, IP whitelist)
+- ✅ IP whitelist management with CIDR support
+- ✅ Secure session-based authentication
 
-```bash
-# Analyze a directory and output JSON
-python -m daemon.cli analyze ./src --format json
+## Example PR Comment
 
-# Generate SARIF report for CI
-python -m daemon.cli analyze ./src --format sarif > results.sarif
+```markdown
+CodeSentinal Analysis
+2 issues found
+
+HIGH src/api/auth.py:45 – Potential SQL injection
+MEDIUM src/utils/validation.py:23 – Missing input validation
+
+View details → https://codesentinal.com/pr/123
 ```
 
-## Troubleshooting
+Free tier includes a small footer. Paid plans remove branding.
 
-- **Daemon not starting?**: Check logs at `~/.local/share/hybrid-reviewer/logs` or run `systemctl --user status hybrid-reviewer`.
-- **"Ollama not detected"?**: Ensure Ollama is running (`ollama serve`) and the model specified in settings is pulled (`ollama pull mistral`).
-- **Cloud LLM Failures?**: Check your API key and internet connection. The system employs a "Circuit Breaker" that may temporarily disable cloud access if too many errors occur.
+## API Contract
 
-## Contributing
+**Endpoint:** `POST /analyze`
 
-See [DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md) for details on architecture, testing, and submission guidelines.
+**Request:**
+```json
+{
+  "file_path": "src/api/auth.py",
+  "content": "def authenticate(...)",
+  "project_id": "github-owner-repo-runId",
+  "user_config": {
+    "severity_threshold": "medium",
+    "source": "github-action"
+  }
+}
+```
+
+**Response:**
+```json
+{
+  "issues": [
+    {
+      "severity": "high",
+      "message": "Potential SQL injection vulnerability",
+      "line": 45,
+      "suggestion": "Use parameterized queries",
+      "id": "sql-injection-001"
+    }
+  ]
+}
+```
+
+## What Data Is Sent
+
+**Sent to backend:**
+- File paths (relative to repo root)
+- File contents (code only, up to 1MB per file)
+- Repository name and PR number
+- Analysis configuration
+
+**NOT sent:**
+- Git credentials or tokens
+- Environment variables or secrets
+- Files matching ignore patterns
+- Files larger than configured limit
+- Binary files
+
+**Automatically ignored:**
+`node_modules/`, `.git/`, `__pycache__/`, `venv/`, `dist/`, `build/`, `.next/`, `coverage/`, `vendor/`, `target/`
+
+## Privacy & Security
+
+- **No code training** - Your code is never used to train models
+- **Encrypted transmission** - All API calls use HTTPS/TLS
+- **Data retention** - Analysis results stored for 90 days, then deleted
+- **Open source** - Action code is public and auditable
+- **OAuth authentication** - Secure login with Google, GitHub, Microsoft
+- **CSRF protection** - All state-changing operations protected
+- **Rate limiting** - Per-API-key rate limits with real-time monitoring
+- **IP whitelisting** - Optional IP restrictions with CIDR support
+- **Secure storage** - API keys stored in session storage (cleared on tab close)
+
+See [SECURITY.md](SECURITY.md) for detailed information.
+
+## Dashboard & API Key Management
+
+**Access the dashboard:**
+- **Dashboard:** [codesentinal.com/dashboard](https://codesentinal.com/dashboard) - Full API key management
+- **Settings:** [codesentinal.com/settings](https://codesentinal.com/settings) - Profile, API keys, and billing
+
+**Dashboard Features:**
+- 🔐 **OAuth Login** - Secure authentication with Google, GitHub, Microsoft
+- 🔑 **API Key Management** - Generate, rotate, and revoke keys
+- 📊 **Rate Limit Monitoring** - View real-time usage and limits
+- ⚙️ **Key Settings** - Update rate limits, IP whitelist, active status
+- 🛡️ **IP Whitelisting** - Visual editor with CIDR notation support
+- 🔒 **Security** - CSRF protection, secure session storage
+
+**Quick Start:**
+1. Visit [codesentinal.com/dashboard](https://codesentinal.com/dashboard)
+2. Click "Login with OAuth" or generate an API key
+3. Generate your first API key
+4. Copy the key (shown only once!)
+5. Add to GitHub Secrets: `CODESENTINAL_API_KEY`
+
+## Links
+
+- **Dashboard:** [codesentinal.com/dashboard](https://codesentinal.com/dashboard) - API key management
+- **Settings:** [codesentinal.com/settings](https://codesentinal.com/settings) - Profile & billing
+- **Pricing:** [codesentinal.com/pricing](https://codesentinal.com/pricing)
+- **Documentation:** [docs.codesentinal.com](https://docs.codesentinal.com)
+- **Uninstall:** [docs.codesentinal.com/uninstall](https://docs.codesentinal.com/uninstall)
+- **Troubleshooting:** [docs.codesentinal.com/troubleshooting](https://docs.codesentinal.com/troubleshooting)
+- **Privacy Policy:** [codesentinal.com/privacy](https://codesentinal.com/privacy)
+- **Terms of Service:** [codesentinal.com/terms](https://codesentinal.com/terms)
+- **Support:** support@codesentinal.com
+- **Issues:** [GitHub Issues](https://github.com/codesentinal/github-action/issues)
 
 ## License
 
-MIT
+MIT License - See [LICENSE](LICENSE) file for details.
