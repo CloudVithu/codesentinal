@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Pricing plans for Hybrid Local AI Code Reviewer - Transparent pricing for teams of all sizes">
+    <meta name="description"
+        content="Pricing plans for Hybrid Local AI Code Reviewer - Transparent pricing for teams of all sizes">
     <title>Pricing - Hybrid Local AI Code Reviewer</title>
     <style>
         * {
@@ -112,7 +114,8 @@
             color: var(--text-light);
         }
 
-        ul, ol {
+        ul,
+        ol {
             margin-left: 2rem;
             margin-bottom: 1rem;
         }
@@ -230,7 +233,8 @@
             box-shadow: 0 2px 8px var(--shadow);
         }
 
-        th, td {
+        th,
+        td {
             padding: 1rem;
             text-align: left;
             border-bottom: 1px solid var(--border);
@@ -269,9 +273,93 @@
             .pricing-card.featured {
                 transform: scale(1);
             }
+
             h1 {
                 font-size: 2rem;
             }
+        }
+
+        /* Lead Capture Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--bg);
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: var(--primary);
+        }
+
+        .close {
+            color: var(--text-light);
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close:hover {
+            color: var(--text);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
         }
     </style>
     <script>
@@ -279,7 +367,7 @@
             const priceEl = document.getElementById('pro-price');
             const billingText = document.getElementById('pro-billing-text');
             const savings = document.getElementById('pro-savings');
-            
+
             if (billing === 'annual') {
                 // Annual: pay for 10 months, get 12 (≈16.7% discount)
                 const annualTotal = 9 * 10; // $90
@@ -293,12 +381,12 @@
                 savings.style.display = 'none';
             }
         }
-        
+
         function updateTeamPricing(billing) {
             const priceEl = document.getElementById('team-price');
             const billingText = document.getElementById('team-billing-text');
             const savings = document.getElementById('team-savings');
-            
+
             if (billing === 'annual') {
                 // Annual: pay for 10 months, get 12 (≈16.7% discount)
                 const annualTotal = 49 * 10; // $490
@@ -312,14 +400,55 @@
                 savings.style.display = 'none';
             }
         }
+
+        function openLeadForm(planType) {
+            document.getElementById('leadFormPlanType').value = planType;
+            document.getElementById('leadModal').style.display = 'flex';
+        }
+
+        function closeLeadForm() {
+            document.getElementById('leadModal').style.display = 'none';
+            document.getElementById('leadForm').reset();
+        }
+
+        function submitLeadForm(event) {
+            event.preventDefault();
+            const form = document.getElementById('leadForm');
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+
+            // Construct mailto link with form data
+            const subject = encodeURIComponent(`Enterprise/Team Plan Inquiry - ${data.planType}`);
+            const body = encodeURIComponent(
+                `Name: ${data.name}\n` +
+                `Email: ${data.email}\n` +
+                `Company: ${data.company}\n` +
+                `Company Size: ${data.companySize}\n` +
+                `Use Case: ${data.useCase}\n` +
+                `Plan Type: ${data.planType}\n\n` +
+                `Message:\n${data.message || 'No additional message'}`
+            );
+
+            window.location.href = `mailto:visuvalingamvithushan@gmail.com?subject=${subject}&body=${body}`;
+            closeLeadForm();
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function (event) {
+            const modal = document.getElementById('leadModal');
+            if (event.target === modal) {
+                closeLeadForm();
+            }
+        }
     </script>
 </head>
+
 <body>
     <nav>
         <div class="logo">CodeSentinal</div>
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
-            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="pricing.html">Access</a></li>
             <li><a href="dashboard.html">API Keys</a></li>
             <li><a href="settings.html">Settings</a></li>
             <li><a href="terms.html">Terms</a></li>
@@ -331,7 +460,8 @@
     <div class="container">
         <h1>Pricing</h1>
         <p class="subtitle">Transparent pricing for teams of all sizes.</p>
-        <p class="subtitle" style="font-size: 1rem; margin-top: -2rem;">All plans include local-first code analysis, automated fixes, and compliance reporting. Choose the plan that fits your needs.</p>
+        <p class="subtitle" style="font-size: 1rem; margin-top: -2rem;">All plans include local-first code analysis,
+            automated fixes, and compliance reporting. Choose the plan that fits your needs.</p>
 
         <div class="pricing-grid">
             <div class="pricing-card">
@@ -349,7 +479,8 @@
                     <li>✓ Symbolic execution engine</li>
                     <li>✓ Community support via GitHub Discussions</li>
                 </ul>
-                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);"><strong>Limitations:</strong></p>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);"><strong>Limitations:</strong>
+                </p>
                 <ul style="font-size: 0.9rem;">
                     <li>• Max 1 repository</li>
                     <li>• Max 200 files per scan</li>
@@ -362,67 +493,45 @@
                     <li>• No audit logging</li>
                     <li>• No priority support</li>
                 </ul>
-                <a href="https://CloudVithu.github.io/codesentinel.github.io/downloads/install.ps1" class="btn btn-primary">Get Started Free</a>
-                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);">No credit card required. Install in 2 minutes.</p>
+                <a href="https://CloudVithu.github.io/codesentinel.github.io/downloads/install.ps1"
+                    class="btn btn-primary">Get Started Free</a>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);">No credit card required.
+                    Install in 2 minutes.</p>
             </div>
 
             <div class="pricing-card featured">
-                <h3>Pro Plan</h3>
-                <div style="margin-bottom: 1rem;">
-                    <label style="display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer;">
-                        <input type="radio" name="pro-billing" value="monthly" checked onchange="updateProPricing('monthly')" style="cursor: pointer;">
-                        <span>Monthly</span>
-                    </label>
-                    <label style="display: inline-flex; align-items: center; gap: 0.5rem; margin-left: 1rem; cursor: pointer;">
-                        <input type="radio" name="pro-billing" value="annual" onchange="updateProPricing('annual')" style="cursor: pointer;">
-                        <span>Annual</span>
-                    </label>
-                </div>
-                <div class="price" id="pro-price">$9<span class="price-period">/month</span></div>
-                <p id="pro-billing-text"><strong>Billed monthly</strong></p>
-                <p id="pro-savings" style="display: none; font-size: 0.9rem; color: var(--success); margin-top: -0.5rem;">2 months free with annual billing</p>
-                <p>Perfect for professional developers who need premium features.</p>
-                <p style="margin-top: 1rem;"><strong>Everything in Individual, plus:</strong></p>
+                <h3>Commercial Pilot</h3>
+                <div class="price" id="pro-price">Custom</div>
+                <p><strong>Application Required</strong></p>
+                <p>For professional teams evaluating autonomous capabilities.</p>
+                <p style="margin-top: 1rem;"><strong>Includes:</strong></p>
                 <ul>
-                    <li>✓ Cloud LLM integration (GPT-4, Claude)</li>
-                    <li>✓ Advanced compliance reports (PDF export)</li>
+                    <li>✓ Full Autonomous Logic (L5)</li>
+                    <li>✓ Cloud LLM integration</li>
+                    <li>✓ 14-Day Pilot License</li>
                     <li>✓ Priority email support</li>
-                    <li>✓ Custom rule sets</li>
-                    <li>✓ Usage analytics and insights</li>
-                    <li>✓ No usage limits</li>
                 </ul>
-                <a href="mailto:visuvalingamvithushan@gmail.com" class="btn btn-primary">Get Started</a>
-                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);">7-day free trial. Cancel anytime.</p>
+                <a href="#" class="btn btn-primary" onclick="openLeadForm('pilot'); return false;">Request Access</a>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);">Limited spots available.</p>
             </div>
 
             <div class="pricing-card">
-                <h3>Team / Enterprise Plan</h3>
-                <div style="margin-bottom: 1rem;">
-                    <label style="display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer;">
-                        <input type="radio" name="team-billing" value="monthly" checked onchange="updateTeamPricing('monthly')" style="cursor: pointer;">
-                        <span>Monthly</span>
-                    </label>
-                    <label style="display: inline-flex; align-items: center; gap: 0.5rem; margin-left: 1rem; cursor: pointer;">
-                        <input type="radio" name="team-billing" value="annual" onchange="updateTeamPricing('annual')" style="cursor: pointer;">
-                        <span>Annual</span>
-                    </label>
-                </div>
-                <div class="price" id="team-price">$49<span class="price-period">/user/month</span></div>
-                <p id="team-billing-text"><strong>Billed monthly per user</strong></p>
-                <p id="team-savings" style="display: none; font-size: 0.9rem; color: var(--success); margin-top: -0.5rem;">2 months free with annual billing</p>
-                <p>Designed for teams and enterprises requiring advanced features and compliance.</p>
-                <p style="margin-top: 1rem;"><strong>Everything in Pro, plus:</strong></p>
+                <h3>Enterprise Pilot</h3>
+                <div class="price" id="team-price">Custom</div>
+                <p><strong>Contact Sales</strong></p>
+                <p>Design for large organizations with compliance requirements.</p>
+                <p style="margin-top: 1rem;"><strong>Everything in Pilot, plus:</strong></p>
                 <ul>
-                    <li>✓ SSO integration (SAML 2.0, OIDC/OAuth2)</li>
+                    <li>✓ SSO integration (SAML 2.0, OIDC)</li>
                     <li>✓ Team policy management</li>
                     <li>✓ Audit logging</li>
-                    <li>✓ Signed binaries</li>
+                    <li>✓ On-premise deployment</li>
                     <li>✓ Dedicated account manager</li>
-                    <li>✓ Custom SLA agreements</li>
-                    <li>✓ On-premise deployment support</li>
                 </ul>
-                <a href="mailto:visuvalingamvithushan@gmail.com" class="btn btn-primary">Contact Sales</a>
-                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);">14-day free trial. Cancel anytime.</p>
+                <a href="#" class="btn btn-primary" onclick="openLeadForm('enterprise'); return false;">Contact
+                    Sales</a>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);">Schedule a demo or request a
+                    quote.</p>
             </div>
 
             <div class="pricing-card">
@@ -440,7 +549,8 @@
                     <li>✓ Training and onboarding</li>
                     <li>✓ Quarterly compliance reviews</li>
                 </ul>
-                <a href="mailto:visuvalingamvithushan@gmail.com" class="btn btn-secondary">Contact Sales</a>
+                <a href="#" class="btn btn-secondary" onclick="openLeadForm('enterprise'); return false;">Contact
+                    Sales</a>
             </div>
         </div>
 
@@ -475,7 +585,8 @@
         <div class="faq-section">
             <h3>Enterprise Features</h3>
             <h4>What is SSO?</h4>
-            <p>Single Sign-On allows users to authenticate using your existing identity provider. Supports SAML 2.0 and OIDC/OAuth2 protocols. Works with Okta, Azure AD, Google Workspace, and other providers.</p>
+            <p>Single Sign-On allows users to authenticate using your existing identity provider. Supports SAML 2.0 and
+                OIDC/OAuth2 protocols. Works with Okta, Azure AD, Google Workspace, and other providers.</p>
 
             <h4>What compliance standards are supported?</h4>
             <ul>
@@ -620,12 +731,15 @@
             </tbody>
         </table>
 
-        <div style="text-align: center; margin: 3rem 0; padding: 2rem; background: var(--bg-light); border-radius: 8px;">
+        <div
+            style="text-align: center; margin: 3rem 0; padding: 2rem; background: var(--bg-light); border-radius: 8px;">
             <h2>Ready to Get Started?</h2>
             <p style="margin-bottom: 2rem;">Choose the plan that fits your needs.</p>
             <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                <a href="https://CloudVithu.github.io/codesentinel.github.io/downloads/install.ps1" class="btn btn-primary">Download Free</a>
-                <a href="mailto:visuvalingamvithushan@gmail.com" class="btn btn-secondary">Contact Sales</a>
+                <a href="https://CloudVithu.github.io/codesentinel.github.io/downloads/install.ps1"
+                    class="btn btn-primary">Download Free</a>
+                <a href="#" class="btn btn-secondary" onclick="openLeadForm('enterprise'); return false;">Contact
+                    Sales</a>
                 <a href="mailto:visuvalingamvithushan@gmail.com" class="btn btn-secondary">Contact Support</a>
             </div>
         </div>
@@ -633,19 +747,83 @@
 
     <footer>
         <p>
-            <a href="index.html">Home</a> | 
-            <a href="pricing.html">Pricing</a> | 
-            <a href="terms.html">Terms</a> | 
+            <a href="index.html">Home</a> |
+            <a href="pricing.html">Access</a> |
+            <a href="terms.html">Terms</a> |
             <a href="privacy.html">Privacy</a>
         </p>
         <p style="margin-top: 1rem; color: rgba(255, 255, 255, 0.6);">
-            <strong>Legal:</strong> 
-            <a href="terms.html">Terms</a> | 
-            <a href="privacy.html">Privacy</a> | 
+            <strong>Legal:</strong>
+            <a href="terms.html">Terms</a> |
+            <a href="privacy.html">Privacy</a> |
             <a href="https://www.paddle.com/legal/invoiced-consumer-terms" target="_blank">Payment Terms (Paddle)</a>
         </p>
-        <p style="margin-top: 1rem; color: rgba(255, 255, 255, 0.6);">All prices in USD. Taxes calculated automatically by Paddle based on your location.</p>
-        <p style="margin-top: 1rem; color: rgba(255, 255, 255, 0.6);">© 2025 Hybrid Local AI Code Reviewer. All rights reserved.</p>
+        <p style="margin-top: 1rem; color: rgba(255, 255, 255, 0.6);">All prices in USD. Taxes calculated automatically
+            by Paddle based on your location.</p>
+        <p style="margin-top: 1rem; color: rgba(255, 255, 255, 0.6);">© 2025 Hybrid Local AI Code Reviewer. All rights
+            reserved.</p>
     </footer>
+
+    <!-- Lead Capture Modal -->
+    <div id="leadModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Request Enterprise Demo</h3>
+                <span class="close" onclick="closeLeadForm()">&times;</span>
+            </div>
+            <form id="leadForm" onsubmit="submitLeadForm(event)">
+                <input type="hidden" id="leadFormPlanType" name="planType" value="">
+                <div class="form-group">
+                    <label for="name">Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="company">Company *</label>
+                    <input type="text" id="company" name="company" required>
+                </div>
+                <div class="form-group">
+                    <label for="companySize">Company Size *</label>
+                    <select id="companySize" name="companySize" required>
+                        <option value="">Select size...</option>
+                        <option value="1-10">1-10 employees</option>
+                        <option value="11-50">11-50 employees</option>
+                        <option value="51-200">51-200 employees</option>
+                        <option value="201-500">201-500 employees</option>
+                        <option value="501-1000">501-1000 employees</option>
+                        <option value="1000+">1000+ employees</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="useCase">Use Case *</label>
+                    <select id="useCase" name="useCase" required>
+                        <option value="">Select use case...</option>
+                        <option value="security-compliance">Security & Compliance</option>
+                        <option value="code-quality">Code Quality</option>
+                        <option value="team-collaboration">Team Collaboration</option>
+                        <option value="ci-cd-integration">CI/CD Integration</option>
+                        <option value="enterprise-deployment">Enterprise Deployment</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Additional Information</label>
+                    <textarea id="message" name="message" placeholder="Tell us about your requirements..."></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Submit Request</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeLeadForm()"
+                        style="flex: 1;">Cancel</button>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-light); text-align: center;">
+                    Our sales team will contact you within 24 hours to schedule a demo.
+                </p>
+            </form>
+        </div>
+    </div>
 </body>
+
 </html>
